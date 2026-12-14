@@ -1,0 +1,75 @@
+name: Simulacion del pipeline de vulnerabilidades
+
+# Ejecutar manualmente desde GitHub Actions. No se activa al hacer push.
+# Este workflow solo muestra mensajes: no ejecuta scripts ni crea artefactos.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  titan:
+    name: "1/6 - Simular Titan"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mostrar el paso Titan
+        run: |
+          echo "PASO 1/6 - TITAN"
+          echo "Simulacion: se generaria output/vulnerabilidad.json"
+
+  analisis:
+    name: "2/6 - Simular analisis"
+    runs-on: ubuntu-latest
+    needs: titan
+    steps:
+      - name: Mostrar el paso de analisis
+        run: |
+          echo "PASO 2/6 - ANALISIS"
+          echo "Entrada simulada: output/vulnerabilidad.json"
+          echo "Simulacion: se generaria output/analisis.json"
+
+  remediacion:
+    name: "3/6 - Simular remediacion"
+    runs-on: ubuntu-latest
+    needs: analisis
+    steps:
+      - name: Mostrar el paso de remediacion
+        run: |
+          echo "PASO 3/6 - REMEDIACION CON IA"
+          echo "Entrada simulada: output/analisis.json"
+          echo "No se ejecuta Claude ni se realizan llamadas externas"
+          echo "Simulacion: se generaria output/propuesta.json"
+
+  fix_engine:
+    name: "4/6 - Simular Fix Engine"
+    runs-on: ubuntu-latest
+    needs: remediacion
+    steps:
+      - name: Mostrar el paso Fix Engine
+        run: |
+          echo "PASO 4/6 - FIX ENGINE"
+          echo "Entrada simulada: output/propuesta.json"
+          echo "Simulacion: se generaria output/fix.json"
+
+  validacion:
+    name: "5/6 - Simular validacion"
+    runs-on: ubuntu-latest
+    needs: fix_engine
+    steps:
+      - name: Mostrar el paso de validacion
+        run: |
+          echo "PASO 5/6 - VALIDACION"
+          echo "Entrada simulada: output/fix.json"
+          echo "Simulacion: se generaria output/validacion.json"
+
+  informe:
+    name: "6/6 - Simular informe"
+    runs-on: ubuntu-latest
+    needs: validacion
+    steps:
+      - name: Mostrar el paso del informe
+        run: |
+          echo "PASO 6/6 - INFORME FINAL"
+          echo "Entrada simulada: output/validacion.json"
+          echo "Simulacion: se generaria output/informe.json"
+          echo "Fin de la simulacion; no se ha ejecutado ningun proceso real"
